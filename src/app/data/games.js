@@ -10,6 +10,12 @@ Developed using Python and Pygame library.`,
         githubUrl: 'https://github.com/JanivDemagniv/VampireSurvivor'
     },
     {
+        image: '/platformer.png',
+        header: 'Platformer',
+        content: 'A basic platformer game - you can move, jump , and shoot at enemies!',
+        githubUrl: 'https://github.com/JanivDemagniv/platformer'
+    },
+    {
         image: '/pong.jpg',
         header: 'Pong',
         content: 'Classic Pong game, using OOP, python and pygame librery, keep score, and beat the computer!',
