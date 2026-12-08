@@ -16,8 +16,7 @@
     max-width: 70vw;
     margin: 20px auto;
     padding: 10px;
-    background: rgb(247, 255, 112);
-    background: linear-gradient(11deg, rgba(247, 255, 112, 1) 0%, rgba(241, 237, 71, 1) 100%, rgba(241, 237, 71, 1) 100%);
+    background: linear-gradient(11deg, var(--primary-light) 0%, var(--primary-soft) 100%);
     border-radius: 10px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease-in-out;
@@ -29,7 +28,7 @@
 }
 
 .skillClass {
-    overflow: hidden;
+    position: relative;
     width: 45px;
     height: 45px;
 }
@@ -46,12 +45,16 @@
     align-items: center;
     justify-content: center;
     height: 30px;
-    color: #313131;
-    background-color: #f1ed47;
+    color: #ffffff;
+    background-color: var(--primary);
     padding: 10px;
     border-radius: 10px;
     box-shadow: 0 0 5px 3px rgb(120, 120, 120, 0.3);
     visibility: hidden;
+    left: 50%;
+    top: 52px;
+    z-index: 5;
+    white-space: nowrap;
     transform: translate(-50%, 0);
     transition: all 0.5s ease-in-out;
     opacity: 0;
@@ -69,15 +72,25 @@
     }
 
     .container h6 {
-        font-size: 2rem;
+        font-size: 1.3rem;
     }
 
     .skillsLine {
         max-width: 100%;
-        height: 150px;
+        height: auto;
         flex-wrap: wrap;
-        justify-content: space-evenly;
-        padding: 0;
+        justify-content: center;
+        gap: 14px;
+        padding: 14px;
     }
 
+    .skillClass,
+    .skillsLine .skillClass img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .toolTip {
+        display: none;
+    }
 }

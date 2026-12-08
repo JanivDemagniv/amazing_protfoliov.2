@@ -18,7 +18,7 @@ export default function Technolgy({ skills }) {
             <h6 className={lobster.className}>Skills:</h6>
             <div className={styles.skillsLine}>
                 {skills.map((skill) => {
-                    return <div className={`${styles.skillClass} ${shereTech.className}`}>
+                    return <div key={skill.name} className={`${styles.skillClass} ${shereTech.className}`}>
                         <img src={skill.imgUrl} alt={skill.imgAlt} />
                         <span className={styles.toolTip}>{skill.name}</span>
                     </div>

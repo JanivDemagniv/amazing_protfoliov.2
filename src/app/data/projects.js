@@ -104,6 +104,7 @@ const projects = [
         imgUrl: "./bcard.jpg",
         imgAlt: 'Picture',
         githubLink: "https://github.com/JanivDemagniv/cardsProject",
+        liveLink: "https://fullstackcardproject.onrender.com/cards",
         date: "2024-04-15",
         skills: [
             {

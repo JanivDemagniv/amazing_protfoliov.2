@@ -22,6 +22,7 @@ export default function Footer({ }) {
                     <h5>Links</h5>
                     <ul>
                         <li><Button key='home' color='#f1f1f1' to='/' label='Home' /></li>
+                        <li><Button key='about' color='#f1f1f1' to='/about' label='About' /></li>
                         <li><Button key='projects' color='#f1f1f1' to='/projects' label='Projects' /></li>
                         <li><Button key='gamecenter' color='#f1f1f1' to='/gamecenter' label='Game Center' /></li>
                         <li><Button key='contact' color='#f1f1f1' to='/contact' label='Contact Me' /></li>
@@ -30,26 +31,12 @@ export default function Footer({ }) {
                 <div className={styles.short_about}>
                     <h5>About</h5>
                     <p className={handlee.className} style={{ fontWeight: 'normal' }}>
-                        Welcome!
-                        <br />
-                        <br />
-                        My name is Yaniv Romem.I'm 33 years old, living in Tel Aviv.
-
-                        <br />
-                        <br />
-                        For the better part of my life, I’ve been pursuing my childhood dream of becoming a musician, but through the years I’ve realized that while music will always remain my love, it should not be my profession as well.
-                        <br />
-
-                        A year and a half ago, I decided to change direction and instead aim at another subject I was always fascinated by- Software Development.
-
-                        <br />
-                        <br />
-                        As a kid I loved building Websites using Photoshop and HTML.Back then I barely knew English, but it didn't stop me from building the things I wanted, using the tools and knowledge I managed to find on my own. Today, having learned Software Development properly, I believe my experience, determination, and continuous will to learn will help me get along in any work environment I'll set foot in.
+                        Full Stack Developer based in Ramat Gan. I build with React, TypeScript and Node.js, connect systems with APIs and n8n, and work AI-first with Claude Code and Cursor.
                     </p>
                 </div>
             </div>
             <div className={styles.media}>
-                <IconButton icon='./facebook.svg' alt='facebook' to='https://www.facebook.com/yaniv.romem' />
+                <IconButton icon='./github.svg' alt='GitHub' to='https://github.com/JanivDemagniv' />
                 <IconButton icon='./linkedIn.svg' alt='linkedIn' to='https://www.linkedin.com/in/yaniv-romem/' />
                 {/* <IconButton icon='./location.svg' alt='location' to='#' />
                 <IconButton icon='./whatsapp.svg' alt='whatsapp' to='#' /> */}

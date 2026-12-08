@@ -1,21 +1,21 @@
 .aboutAll {
     display: flex;
     flex-direction: column;
-    width: 50%;
+    width: 60%;
     margin: 10px auto;
 }
 
 .aboutAll p {
     padding: 20px;
     text-align: justify;
-    background-color: #f7ff70;
+    background-color: var(--primary-light);
+    border-left: 5px solid var(--primary);
     margin: 10px 0;
     border-radius: 10px;
 }
 
-.aboutAll button {
-    width: 150px;
-    margin: 0 auto;
+.aboutAll > a {
+    align-self: center;
 }
 
 .aboutHeader {
@@ -48,10 +48,21 @@
     }
 
     .aboutAll p {
-        font-size: 1.2rem;
+        font-size: 1rem;
+        text-align: left;
+        padding: 16px;
     }
 
     .aboutHeader {
-        font-size: 1.5rem;
+        height: auto;
+        font-size: 1.1rem;
+        gap: 12px;
+    }
+
+    .aboutHeader .imgHeader,
+    .aboutHeader .imgHeader img {
+        width: 90px;
+        height: 90px;
+        flex-shrink: 0;
     }
 }

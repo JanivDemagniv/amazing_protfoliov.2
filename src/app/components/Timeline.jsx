@@ -21,8 +21,9 @@ export default function Timeline({ events }) {
                             <div>
                                 <Technolgy skills={event.skills} />
                             </div>
-                            <img src={event.imgUrl} alt={event.imgAlt} />
-                            <Button label='Github' to={event.githubLink} />
+                            <img src={event.imgUrl} alt={event.title} />
+                            <Button label='GitHub' to={event.githubLink} />
+                            {event.liveLink ? <Button label='Live Demo' to={event.liveLink} /> : null}
                         </div>
                     </div>
                 ))}

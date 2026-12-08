@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import styles from './styles/ContactForm.module.css'
-import buttonStyle from '../components/styles/Button.module.css'
 
 
 const ContactForm = () => {
@@ -13,6 +12,8 @@ const ContactForm = () => {
         message: '',
     });
 
+    const [status, setStatus] = useState('idle');
+
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
@@ -20,6 +21,7 @@ const ContactForm = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+        setStatus('sending');
 
         emailjs
             .send(
@@ -29,13 +31,13 @@ const ContactForm = () => {
                 'usGRyKGZ-Mvp4KE9S'
             )
             .then(
-                (result) => {
-                    alert('Message sent successfully!');
+                () => {
+                    setStatus('sent');
                     setFormData({ name: '', email: '', message: '' });
                 },
                 (error) => {
-                    console.error('Error:', error.text);
-                    alert('Failed to send message. Please try again later.');
+                    console.error('Error:', error?.text || error);
+                    setStatus('error');
                 }
             );
     };
@@ -69,7 +71,11 @@ const ContactForm = () => {
                 required
 
             />
-            <button className={buttonStyle.button} type="submit">Send Message</button>
+            <button className={styles.submit} type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending...' : 'Send Message'}
+            </button>
+            {status === 'sent' ? <p className={styles.success} role="status">Thanks! Your message was sent, I&apos;ll get back to you soon.</p> : null}
+            {status === 'error' ? <p className={styles.error} role="alert">Something went wrong. Please try again, or reach me on LinkedIn.</p> : null}
         </form>
     );
 };

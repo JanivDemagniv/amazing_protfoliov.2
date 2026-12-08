@@ -3,8 +3,8 @@
     width: 100vw;
     display: grid;
     color: white;
-    background-color: #1a1a1a;
-    border-bottom: 5px solid #f1ed47;
+    background-color: var(--footer-bg);
+    border-bottom: 5px solid var(--primary);
 }
 
 .footer_content {
@@ -46,11 +46,21 @@
         width: 100%;
     }
 
+
     .short_about {
-        margin: 0 auto;
+        width: 100%;
+        padding: 0 20px;
     }
 
     .short_about p {
-        font-size: 1.4rem;
+        font-size: 1rem;
     }
+
+    .media {
+        justify-content: center;
+        padding: 0 0 16px;
+    }
+}
+.link_list a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
 }

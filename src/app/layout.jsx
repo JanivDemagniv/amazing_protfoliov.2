@@ -9,16 +9,13 @@ const roboto = Roboto({
 })
 
 export const metadata = {
-  title: "Yaniv Romem Protfolio",
-  description: "Yaniv Romem Protfolio Website",
+  title: "Yaniv Romem | Full Stack Developer",
+  description: "Yaniv Romem - Full Stack Developer (React, TypeScript, Node.js). Shopify apps, integrations and AI-first development.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <title>Yaniv Romem Protfolio</title>
-      </head>
       <body className={roboto.className}>
         <NavBar />
         {children}

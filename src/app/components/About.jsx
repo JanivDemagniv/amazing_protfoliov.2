@@ -9,26 +9,26 @@ export default function About() {
             <div className={styles.aboutHeader}>
                 <div className={styles.header}>
                     <h2>Yaniv Romem</h2>
-                    <h5>Summary</h5>
+                    <h5>About me</h5>
                 </div>
                 <div className={styles.imgHeader}>
                     <img src="./protfolioPic.jpg" alt="Profile Picture" />
                 </div>
             </div>
             <p>
-                Welcome!
+                Hi, I'm Yaniv, a Full Stack Developer based in Ramat Gan.
                 <br />
                 <br />
-                My name is Yaniv Romem.I'm 33 years old, living in Tel Aviv.
+                I build production features with React, TypeScript and Node.js (NestJS). At WeDev I developed custom Shopify apps and commerce logic for brands like LEGO Israel and Bath &amp; Body Works, taking features from client requirements all the way to production.
                 <br />
                 <br />
-                For the better part of my life, I’ve been pursuing my childhood dream of becoming a musician, but through the years I’ve realized that while music will always remain my love, it should not be my profession as well.
+                Before moving into development, I spent 6+ years in technical support, the last 1.5 as a Team Lead at Voicenter, where I also built n8n integrations with clients&apos; systems such as Salesforce. That background made me the developer who reads the logs, understands the user and owns the problem until it&apos;s solved.
                 <br />
                 <br />
-                A year and a half ago, I decided to change direction and instead aim at another subject I was always fascinated by- Software Development.
+                I work AI-first: Claude Code and Cursor are part of my daily workflow, guided by coding-standards and code-review skills I wrote, and I review every line before it ships.
                 <br />
                 <br />
-                As a kid I loved building Websites using Photoshop and HTML.Back then I barely knew English, but it didn't stop me from building the things I wanted, using the tools and knowledge I managed to find on my own. Today, having learned Software Development properly, I believe my experience, determination, and continuous will to learn will help me get along in any work environment I'll set foot in.
+                Music is still my love: I write and record my own songs.
             </p>
             <Button to="./YanivRomem_Cv.pdf" download={true} label="Download my CV" />
         </div>

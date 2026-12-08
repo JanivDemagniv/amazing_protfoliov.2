@@ -1,39 +1,47 @@
 'use client';
 
 import React, { useState } from 'react';
-import styles from './styles/Button.module.css'
 import Link from 'next/link';
+import styles from './styles/Button.module.css'
 
-const Button = ({ label, to, color = '#1c1c1c', download = false }) => {
+const Button = ({ label, to, color, download = false }) => {
     const [ripples, setRipples] = useState([]);
+    const isExternal = /^https?:\/\//.test(to);
 
     const handleClick = (e) => {
-        const button = e.currentTarget;
-        const rect = button.getBoundingClientRect();
+        const rect = e.currentTarget.getBoundingClientRect();
         const size = Math.max(rect.width, rect.height);
         const x = e.clientX - rect.left - size / 4;
         const y = e.clientY - rect.top - size / 4;
+        const id = Date.now();
 
-        setRipples((prev) => [...prev, { x, y }]);
+        setRipples((prev) => [...prev, { x, y, id }]);
+        setTimeout(() => {
+            setRipples((prev) => prev.filter((ripple) => ripple.id !== id));
+        }, 600);
     };
 
     return (
-        <Link href={to} passHref className={styles.container} download={download}>
-            <button className={styles.button} onClick={handleClick}>
-                <span className={styles.label} style={{ color: color }}>{label}</span>
-                {ripples.map((ripple, index) => (
-                    <span
-                        key={index}
-                        className={styles.ripple}
-                        style={{
-                            left: `${ripple.x}px`,
-                            top: `${ripple.y}px`,
-                            width: '50px',
-                            height: '50px',
-                        }}
-                    />
-                ))}
-            </button>
+        <Link
+            href={to}
+            className={styles.button}
+            onClick={handleClick}
+            {...(download ? { download: true } : {})}
+            {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+            <span className={styles.label} style={color ? { color } : undefined}>{label}</span>
+            {ripples.map((ripple) => (
+                <span
+                    key={ripple.id}
+                    className={styles.ripple}
+                    style={{
+                        left: `${ripple.x}px`,
+                        top: `${ripple.y}px`,
+                        width: '50px',
+                        height: '50px',
+                    }}
+                />
+            ))}
         </Link>
     );
 };

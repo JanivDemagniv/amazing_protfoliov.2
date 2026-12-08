@@ -9,7 +9,7 @@ export default function page() {
         <div className={styles.main}>
             <Title
                 title='My Projects'
-                subtitle='My Progress as a Developer'
+                subtitle='Full stack apps I built from scratch'
                 src='./projects.jpg'
                 alt='projects'
             />

@@ -8,6 +8,7 @@
 
 @media (max-width: 768px) {
   .main {
-    width: 95%;
+    width: 92%;
+    margin-top: 80px;
   }
 }

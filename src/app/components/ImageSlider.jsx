@@ -27,7 +27,7 @@ const ImageSlider = ({ slides }) => {
             >
                 {slides.map((slide, index) => (
                     <div key={index} className={styles.slide}>
-                        <img src={slide.image} alt={`Slide ${index}`} className={styles.image} />
+                        <img src={slide.image} alt={slide.header} className={styles.image} />
                         <div className={styles.textOverlay}>
                             <h2 className={styles.header}>{slide.header}</h2>
                             <p className={styles.content}>{slide.content}</p>
@@ -37,10 +37,10 @@ const ImageSlider = ({ slides }) => {
                     </div>
                 ))}
             </div>
-            <button className={`${styles.button} ${styles.prev}`} onClick={handlePrev}>
+            <button type="button" aria-label="Previous game" className={`${styles.button} ${styles.prev}`} onClick={handlePrev}>
                 &#10094;
             </button>
-            <button className={`${styles.button} ${styles.next}`} onClick={handleNext}>
+            <button type="button" aria-label="Next game" className={`${styles.button} ${styles.next}`} onClick={handleNext}>
                 &#10095;
             </button>
         </div>

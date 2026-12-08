@@ -1,18 +1,17 @@
 .iconbutton {
-    background-color: #f4f4f4;
-    position: relative;
-    overflow: hidden;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s;
+    background-color: #f4f6f9;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
     width: 40px;
     height: 40px;
     margin: 0 5px;
+    transition: background-color 0.3s;
 }
 
 .iconbutton:hover {
-    background-color: #cbcbcb;
+    background-color: var(--primary-soft);
 }
 
 .img {

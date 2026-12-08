@@ -8,7 +8,7 @@ export default function page() {
         <div className={styles.main}>
             <Title
                 title='About Me'
-                subtitle='Here You Get A Chance To know me a liltle better'
+                subtitle='A little more about me'
                 src='./mypic.jpg'
                 alt='profilepic'
             />

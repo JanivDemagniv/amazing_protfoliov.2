@@ -24,13 +24,14 @@
     top: 0;
     bottom: 0;
     width: 4px;
-    background-color: #ccc;
+    background-color: var(--primary-soft);
     transform: translateX(-50%);
 }
 
 .timelineItem {
     position: relative;
     margin: 40px 0;
+    overflow: auto;
 }
 
 
@@ -56,6 +57,16 @@
     flex-direction: column;
 }
 
+.timelineContent h3 {
+    color: var(--primary);
+}
+
+.timelineContent img {
+    max-width: 100%;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
 .timelineContent:hover {
     box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.5);
 }
@@ -77,7 +88,7 @@
     transform: translateY(-50%);
     width: 16px;
     height: 16px;
-    background: #4caf50;
+    background: var(--primary);
     border-radius: 50%;
     border: 4px solid #fff;
 }
@@ -100,26 +111,28 @@
         width: 100%;
     }
 
-    .timelineContent {
-        float: none;
-        margin: 20px auto;
-        max-width: 95%;
-        font-size: 1.5rem;
+    .line {
+        display: none;
     }
 
-    .timelineContent Button {
+    .timelineItem {
+        margin: 16px 0;
+    }
+
+    .timelineContent,
+    .left .timelineContent,
+    .right .timelineContent {
+        float: none;
+        margin: 0 auto;
+        max-width: 100%;
+        font-size: 1rem;
+    }
+
+    .timelineContent a {
         margin: 0 auto;
     }
 
     .timelineContent::before {
         display: none;
-    }
-
-    .left .timelineContent {
-        left: 0;
-    }
-
-    .right .timelineContent {
-        right: 0;
     }
 }

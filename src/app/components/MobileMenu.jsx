@@ -1,32 +1,39 @@
 "use client"
 
 import React, { useState } from 'react'
+import Link from 'next/link'
 import styles from './styles/Burger.module.css'
+
+const links = [
+    { href: '/', label: 'Home' },
+    { href: '/about', label: 'About' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/gamecenter', label: 'Game Center' },
+    { href: '/contact', label: 'Contact' },
+]
 
 export default function MobileMenu() {
     const [isOpen, setIsOpen] = useState(false)
 
-    const toggleMenu = () => {
-        setIsOpen(!isOpen)
-    }
-
     return (
         <div className={styles.container}>
-            <div
+            <button
+                type="button"
                 className={styles.burgerIcon}
-                onClick={toggleMenu}
+                onClick={() => setIsOpen((open) => !open)}
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isOpen}
             >
-                <div />
-                <div />
-                <div />
-            </div>
-            <nav
-                className={`${styles.menu} ${isOpen ? styles.open : ''}`}>
-                <a href="/">Home</a>
-                <a href="/about">About</a>
-                <a href="/projects">Projects</a>
-                <a href="/gamecenter">GameCenter</a>
-                <a href="/contact">Contact</a>
+                <span />
+                <span />
+                <span />
+            </button>
+            <nav className={`${styles.menu} ${isOpen ? styles.open : ''}`}>
+                {links.map((link) => (
+                    <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)}>
+                        {link.label}
+                    </Link>
+                ))}
             </nav>
         </div>
     )
