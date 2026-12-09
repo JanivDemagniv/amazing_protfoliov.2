@@ -37,6 +37,12 @@
     padding-right: 5%;
 }
 
+.footer > span {
+    display: block;
+    text-align: center;
+    padding: 12px 0 16px;
+}
+
 @media (max-width: 768px) {
     .link_list {
         display: none;
